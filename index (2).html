@@ -1,0 +1,8 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#2467ad"><title>Ташкент</title>
+<style>body{margin:0;height:100vh;display:grid;place-items:center;background:linear-gradient(#2467ad,#5fa3d8 50%,#f0dcb8);color:#fff;font:500 17px/1.4 system-ui,sans-serif}div{width:min(320px,76vw)}h1{font-size:52px;letter-spacing:-.04em;line-height:1;margin:0 0 18px}i{display:block;height:4px;border-radius:2px;background:linear-gradient(#fff,#fff) 0/0 100% no-repeat #ffffff4d}</style></head>
+<body><div><h1>Ташкент</h1><i id="b"></i><p id="t">Загружаю город</p></div><script>
+(async()=>{const F=["city1.bin", "city2.bin", "city3.bin", "city4.bin", "city5.bin", "city6.bin"],V="8426b59a",ALL=50303534,b=document.getElementById("b"),t=document.getElementById("t");let got=0;
+try{const A=await Promise.all(F.map(async f=>{const r=await fetch(f+"?v="+V);if(!r.ok)throw Error("Не найден файл "+f+". Он должен лежать рядом с index.html.");const R=r.body.getReader(),c=[];for(;;){const{done,value}=await R.read();if(done)break;c.push(value);got+=value.length;b.style.backgroundSize=Math.min(100,got/ALL*100)+"% 100%"}return new Blob(c)}));
+t.textContent="Открываю";const h=await new Response(new Blob(A).stream().pipeThrough(new DecompressionStream("gzip"))).text();document.open();document.write(h);document.close()}
+catch(e){t.textContent=location.protocol==="file:"?"Эта версия работает только с сайта. На компьютере открывайте цельный файл игры.":e.message.startsWith("Не найден")?e.message:"Не загрузилось. Проверьте интернет и обновите страницу."}})()
+</script></body></html>
